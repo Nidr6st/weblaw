@@ -5,23 +5,23 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
 
-import asepPhoto from '@assets/Asep_Zaenal_Mutaqin_1783276994656.jpg';
-import ashilaPhoto from '@assets/Ashila_Nurul_Zakia_1783276994704.jpg';
-import erikaPhoto from '@assets/Erika_Cahya_Ningrum_1783276994722.jpg';
-import nauraPhoto from '@assets/Naura_Khalisya_Bilqis_1783276994743.jpg';
-import nurPhoto from '@assets/Nur_Khumairah_1783276994766.jpg';
-import nurulImanPhoto from '@assets/Nurul_Iman_Nisrina_Ambar_1783276994793.jpg';
-import nurulInayahPhoto from '@assets/Nurul_Inayah_Abdul_1783276994818.jpg';
+import asepPhoto from '../assets/Asep_Zaenal_Mutaqin_1783276994656.jpg';
+import ashilaPhoto from '../assets/Ashila_Nurul_Zakia_1783276994704.jpg';
+import erikaPhoto from '../assets/Erika_Cahya_Ningrum_1783276994722.jpg';
+import nauraPhoto from '../assets/Naura_Khalisya_Bilqis_1783276994743.jpg';
+import nurPhoto from '../assets/Nur_Khumairah_1783276994766.jpg';
+import nurulImanPhoto from '../assets/Nurul_Iman_Nisrina_Ambar_1783276994793.jpg';
+import nurulInayahPhoto from '../assets/Nurul_Inayah_Abdul_1783276994818.jpg';
 
 export default function Team() {
   const team = [
-    { name: "Asep Zaenal Mutaqin", title: "Managing Partner", practiceArea: "Hukum Korporasi", photo: asepPhoto },
-    { name: "Nurul Iman Nisrina Ambar", title: "Senior Partner", practiceArea: "Hukum Korporasi", photo: nurulImanPhoto },
-    { name: "Nur Khumairah", title: "Partner", practiceArea: "Ketenagakerjaan", photo: nurPhoto },
-    { name: "Nurul Inayah Abdul", title: "Associate Partner", practiceArea: "Hukum Properti", photo: nurulInayahPhoto },
-    { name: "Ashila Nurul Zakia", title: "Senior Associate", practiceArea: "Hukum Perdata", photo: ashilaPhoto },
-    { name: "Erika Cahya Ningrum", title: "Associate", practiceArea: "Hukum Keluarga", photo: erikaPhoto },
-    { name: "Naura Khalisya Bilqis", title: "Junior Associate", practiceArea: "Hukum Pidana", photo: nauraPhoto },
+    { name: "Asep Zaenal Mutaqin S.H.", title: "Ketua Brigez", practiceArea: "Hukum Korporasi", photo: asepPhoto },
+    { name: "Nurul Iman Nisrina Ambar S.H.", title: "Senior Partner", practiceArea: "Hukum Korporasi", photo: nurulImanPhoto },
+    { name: "Nur Khumairah S.H.", title: "Partner", practiceArea: "Ketenagakerjaan", photo: nurPhoto },
+    { name: "Nurul Inayah Abdul S.H.", title: "Associate Partner", practiceArea: "Hukum Properti", photo: nurulInayahPhoto },
+    { name: "Ashila Nurul Zakia S.H.", title: "Senior Associate", practiceArea: "Hukum Perdata", photo: ashilaPhoto },
+    { name: "Erika Cahya Ningrum S.H.", title: "Associate", practiceArea: "Hukum Keluarga", photo: erikaPhoto },
+    { name: "Naura Khalisya Bilqis S.H.", title: "Junior Associate", practiceArea: "Hukum Pidana", photo: nauraPhoto },
   ];
 
   const roles = ['Managing Partner', 'Senior Partner', 'Partner', 'Associate Partner', 'Senior Associate', 'Associate', 'Junior Associate'];
