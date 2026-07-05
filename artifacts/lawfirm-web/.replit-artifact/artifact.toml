@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Law Firm Website"
+version = "1.0.0"
+id = "artifacts/lawfirm-web"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18586
+
+[services.development]
+run = "pnpm --filter @workspace/lawfirm-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lawfirm-web", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lawfirm-web/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18586"
+BASE_PATH = "/"
