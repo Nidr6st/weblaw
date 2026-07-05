@@ -1,7 +1,36 @@
 import React from 'react';
 import { Layout } from '@/components/Layout';
 import { motion } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { Link } from 'wouter';
+
+const PageHeader = ({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) => (
+  <section className="pt-8 pb-24 relative">
+    <div
+      className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] pointer-events-none"
+      style={{ background: 'radial-gradient(ellipse, rgba(124,58,237,0.1) 0%, transparent 70%)' }}
+    />
+    <div className="max-w-7xl mx-auto px-6 relative">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="max-w-3xl"
+      >
+        <p
+          className="text-xs font-bold tracking-[0.3em] uppercase mb-5"
+          style={{ color: 'rgba(167,139,250,0.7)' }}
+        >
+          {eyebrow}
+        </p>
+        <h1 className="text-[clamp(2.5rem,5vw,4rem)] font-black text-white leading-[1.05] tracking-tight mb-5">
+          {title}
+        </h1>
+        <p className="text-lg text-slate-400 leading-relaxed">{subtitle}</p>
+      </motion.div>
+    </div>
+  </section>
+);
 
 export default function About() {
   const milestones = [
@@ -21,137 +50,199 @@ export default function About() {
 
   return (
     <Layout>
-      {/* Header */}
-      <section className="bg-card py-24 relative overflow-hidden border-b border-white/8">
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26,140,255,0.1) 0%, transparent 60%)' }} />
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            className="mb-4 inline-flex items-center justify-center gap-2"
-          >
-            <span className="text-blue-500 font-bold tracking-widest text-sm uppercase">— TENTANG KAMI —</span>
-          </motion.div>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            className="text-4xl md:text-6xl font-extrabold bg-gradient-to-br from-white via-blue-100 to-blue-400 bg-clip-text text-transparent mb-6"
-          >
-            Mengenal Fiat Justitia
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ delay: 0.1 }}
-            className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto"
-          >
-            Sejarah, visi, dan nilai-nilai yang mendasari Fiat Justitia.
-          </motion.p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Tentang Kami"
+        title="Mengenal Fiat Justitia"
+        subtitle="Sejarah, visi, dan nilai-nilai yang telah mendasari kiprah Fiat Justitia selama lebih dari dua dekade."
+      />
 
-      {/* Vision & Mission */}
-      <section className="py-24 bg-background">
+      {/* ─── VISION & MISSION ─────────────────────────────────── */}
+      <section className="py-24 border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
             >
-              <div className="mb-4 inline-flex items-center gap-2">
-                <span className="text-blue-500 font-bold tracking-widest text-sm uppercase">— VISI & MISI —</span>
-              </div>
-              <h2 className="text-3xl font-bold bg-gradient-to-br from-white via-blue-100 to-blue-400 bg-clip-text text-transparent mb-6">Visi Kami</h2>
-              <p className="text-2xl text-white font-medium leading-relaxed mb-12 border-l-4 border-blue-500 pl-6">
-                "Menjadi firma hukum terkemuka yang memberikan solusi hukum terbaik dengan standar internasional."
+              <p
+                className="text-xs font-bold tracking-[0.3em] uppercase mb-5"
+                style={{ color: 'rgba(167,139,250,0.7)' }}
+              >
+                Visi & Misi
               </p>
-              
-              <h2 className="text-3xl font-bold bg-gradient-to-br from-white via-blue-100 to-blue-400 bg-clip-text text-transparent mb-6">Misi Kami</h2>
+              <h2 className="text-3xl font-black text-white mb-8 leading-tight">
+                Visi Kami
+              </h2>
+
+              <div
+                className="rounded-3xl p-8 mb-12"
+                style={{
+                  background: 'rgba(124,58,237,0.08)',
+                  border: '1px solid rgba(167,139,250,0.15)',
+                }}
+              >
+                <p className="text-xl text-white font-semibold leading-relaxed italic">
+                  "Menjadi firma hukum terkemuka yang memberikan solusi hukum terbaik dengan standar internasional."
+                </p>
+              </div>
+
+              <h2 className="text-3xl font-black text-white mb-6 leading-tight">
+                Misi Kami
+              </h2>
               <ul className="space-y-4">
                 {missions.map((mission, idx) => (
-                  <li key={idx} className="flex gap-4 p-4 rounded-xl bg-card border border-white/5">
-                    <CheckCircle2 className="w-6 h-6 text-blue-500 shrink-0" />
-                    <span className="text-slate-300 leading-relaxed">{mission}</span>
-                  </li>
+                  <motion.li
+                    key={idx}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.08 }}
+                    className="flex gap-4 p-5 rounded-2xl glass glass-hover transition-all duration-200"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
+                    <span className="text-sm text-slate-300 leading-relaxed">{mission}</span>
+                  </motion.li>
                 ))}
               </ul>
             </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(26,140,255,0.15)] bg-card border border-white/10 aspect-square"
+              transition={{ duration: 0.6 }}
+              className="lg:sticky lg:top-32"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 to-blue-600/10 flex flex-col items-center justify-center text-white p-12 text-center border border-white/5 m-4 rounded-2xl">
-                 <span className="text-7xl font-extrabold mb-4 text-blue-500/50">1998</span>
-                 <p className="text-xl font-medium text-slate-200">Berdiri kuat membela keadilan selama lebih dari dua dekade.</p>
+              {/* Year card */}
+              <div
+                className="rounded-3xl overflow-hidden relative aspect-square flex flex-col items-center justify-center text-center p-12"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(124,58,237,0.2) 0%, rgba(109,40,217,0.08) 100%)',
+                  border: '1px solid rgba(167,139,250,0.18)',
+                }}
+              >
+                <div
+                  className="absolute inset-0 pointer-events-none rounded-3xl"
+                  style={{ background: 'radial-gradient(circle at 30% 30%, rgba(167,139,250,0.1) 0%, transparent 60%)' }}
+                />
+                <span
+                  className="text-[90px] font-black leading-none mb-4"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(196,181,253,0.4), rgba(167,139,250,0.2))',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  1998
+                </span>
+                <p className="text-lg text-slate-300 font-medium leading-relaxed">
+                  Berdiri kuat membela keadilan selama lebih dari dua dekade.
+                </p>
+
+                {/* Stats row */}
+                <div className="flex gap-8 mt-10">
+                  {[{ v: "500+", l: "Kasus" }, { v: "50+", l: "Advokat" }, { v: "98%", l: "Berhasil" }].map((s, i) => (
+                    <div key={i} className="text-center">
+                      <div
+                        className="text-2xl font-black"
+                        style={{
+                          background: 'linear-gradient(135deg, #c4b5fd, #a78bfa)',
+                          WebkitBackgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                          backgroundClip: 'text',
+                        }}
+                      >
+                        {s.v}
+                      </div>
+                      <div className="text-xs text-slate-500">{s.l}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-24 bg-[#0d1117] border-t border-white/8">
+      {/* ─── TIMELINE ────────────────────────────────────────────── */}
+      <section
+        className="py-24 border-t border-white/[0.06]"
+        style={{ background: 'rgba(124,58,237,0.03)' }}
+      >
         <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              className="mb-4 inline-flex items-center justify-center gap-2"
+          <div className="mb-16">
+            <p
+              className="text-xs font-bold tracking-[0.3em] uppercase mb-4"
+              style={{ color: 'rgba(167,139,250,0.7)' }}
             >
-              <span className="text-blue-500 font-bold tracking-widest text-sm uppercase">— SEJARAH KAMI —</span>
-            </motion.div>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              className="text-3xl md:text-5xl font-bold bg-gradient-to-br from-white via-blue-100 to-blue-400 bg-clip-text text-transparent mb-6"
-            >
-              Perjalanan Kami
-            </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              className="text-lg text-slate-400"
-            >
-              Tonggak sejarah penting dalam pertumbuhan Fiat Justitia.
-            </motion.p>
+              Sejarah Kami
+            </p>
+            <h2 className="text-4xl font-black text-white leading-tight">Perjalanan Fiat Justitia</h2>
           </div>
 
-          <div className="relative border-l-2 border-blue-500/30 pl-8 ml-4 md:pl-0 md:ml-0 md:border-none space-y-12">
-            {/* Desktop Center Line */}
-            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-blue-500/30 -translate-x-1/2" />
-            
-            {milestones.map((milestone, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className={`relative md:w-1/2 ${idx % 2 === 0 ? 'md:pr-12 md:mr-auto md:text-right' : 'md:pl-12 md:ml-auto'}`}
-              >
-                {/* Timeline Dot */}
-                <div className={`absolute top-0 w-5 h-5 rounded-full bg-blue-500 ring-4 ring-blue-500/20 shadow-sm -left-[41px] md:left-auto md:top-6 ${idx % 2 === 0 ? 'md:-right-[10px]' : 'md:-left-[10px]'}`} />
-                
-                <div className="bg-card border border-white/8 p-6 rounded-2xl hover:border-blue-500/30 transition-colors">
-                  <span className="inline-block py-1 px-3 rounded-full bg-blue-500/15 text-blue-300 font-bold text-sm mb-3">
-                    {milestone.year}
-                  </span>
-                  <h3 className="text-xl font-bold text-white mb-2">{milestone.title}</h3>
-                  <p className="text-slate-400 leading-relaxed">{milestone.desc}</p>
-                </div>
-              </motion.div>
-            ))}
+          <div className="relative">
+            {/* vertical line */}
+            <div
+              className="absolute left-[19px] top-0 bottom-0 w-px"
+              style={{ background: 'linear-gradient(to bottom, transparent, rgba(167,139,250,0.3) 10%, rgba(167,139,250,0.3) 90%, transparent)' }}
+            />
+
+            <div className="space-y-8 pl-12">
+              {milestones.map((m, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="relative"
+                >
+                  {/* Dot */}
+                  <div
+                    className="absolute -left-12 top-5 w-[10px] h-[10px] rounded-full border-2 border-violet-500"
+                    style={{ background: 'rgba(167,139,250,0.3)', left: '-29px' }}
+                  />
+
+                  <div className="glass glass-hover rounded-3xl p-6 transition-all duration-200">
+                    <span
+                      className="inline-block text-xs font-black tracking-widest px-3 py-1 rounded-full mb-4"
+                      style={{
+                        background: 'rgba(124,58,237,0.12)',
+                        border: '1px solid rgba(167,139,250,0.2)',
+                        color: 'rgba(196,181,253,0.9)',
+                      }}
+                    >
+                      {m.year}
+                    </span>
+                    <h3 className="text-lg font-bold text-white mb-2">{m.title}</h3>
+                    <p className="text-sm text-slate-400 leading-relaxed">{m.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-4xl font-black text-white mb-4">
+            Ingin bergabung dengan kami?
+          </h2>
+          <p className="text-slate-400 mb-8">
+            Kami selalu terbuka untuk kolaborasi dan bakat-bakat hukum terbaik Indonesia.
+          </p>
+          <Link
+            href="/kontak"
+            className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white px-8 py-4 rounded-full text-sm font-bold transition-all duration-200 violet-glow"
+          >
+            Hubungi Kami <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </Layout>

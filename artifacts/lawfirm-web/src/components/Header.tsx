@@ -17,9 +17,7 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -30,39 +28,51 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'bg-background/80 backdrop-blur-xl border-b border-white/8 py-4 shadow-sm'
+          ? 'py-3'
           : 'bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
-            <span className="text-white font-bold tracking-wider text-sm">FJ</span>
-          </div>
-          <span className="font-bold text-xl tracking-tight text-white">
+      {isScrolled && (
+        <div className="absolute inset-0 glass border-b border-white/[0.06]" />
+      )}
+
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between relative">
+        {/* Wordmark */}
+        <Link href="/" className="group flex flex-col leading-none py-1">
+          <span
+            className="text-[9px] font-semibold tracking-[0.45em] uppercase mb-0.5 transition-colors duration-300"
+            style={{ color: 'rgba(167,139,250,0.7)' }}
+          >
+            Firma Hukum
+          </span>
+          <span className="text-[18px] font-black tracking-[0.12em] uppercase text-white group-hover:text-violet-200 transition-colors duration-300">
             Fiat Justitia
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-1">
           {links.map((link) => {
             const isActive = location === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors relative ${
-                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                className={`relative text-sm font-medium px-4 py-2 rounded-full transition-all duration-200 ${
+                  isActive
+                    ? 'text-white'
+                    : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <motion.div
-                    layoutId="underline"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-blue-500 rounded-full"
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/[0.1]"
+                    style={{ zIndex: -1 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
               </Link>
@@ -70,22 +80,22 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden md:flex">
+        <div className="hidden md:flex items-center gap-3">
           <Link
             href="/kontak"
-            className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-[0_4px_20px_rgba(26,140,255,0.3)] hover:shadow-[0_6px_25px_rgba(26,140,255,0.4)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2"
+            className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 violet-glow"
           >
-            Konsultasi <ArrowRight className="w-4 h-4" />
+            Konsultasi <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden p-2 text-slate-300"
+          className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle Menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
@@ -93,19 +103,20 @@ export function Header() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-white/8 shadow-xl p-6 md:hidden flex flex-col gap-4"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="absolute top-full left-4 right-4 mt-2 glass rounded-3xl border border-white/[0.08] shadow-2xl p-5 md:hidden flex flex-col gap-1"
           >
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-base font-medium p-2 rounded-lg ${
+                className={`text-sm font-medium px-4 py-3 rounded-2xl transition-all ${
                   location === link.href
-                    ? 'bg-blue-500/20 text-blue-400'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-violet-500/15 text-violet-300 border border-violet-500/20'
+                    : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
                 {link.label}
@@ -113,7 +124,7 @@ export function Header() {
             ))}
             <Link
               href="/kontak"
-              className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-3 rounded-xl text-center font-semibold mt-4 shadow-[0_4px_20px_rgba(26,140,255,0.3)]"
+              className="mt-2 bg-violet-500 text-white px-6 py-3 rounded-2xl text-center text-sm font-semibold violet-glow"
             >
               Konsultasi Sekarang
             </Link>

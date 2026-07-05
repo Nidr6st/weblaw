@@ -12,23 +12,37 @@ interface PracticeCardProps {
 
 export function PracticeCard({ title, description, icon, delay = 0 }: PracticeCardProps) {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      whileHover={{ y: -4, boxShadow: '0 20px 60px rgba(26,140,255,0.25)' }}
       transition={{ duration: 0.5, delay }}
-      className="group relative rounded-2xl bg-card border border-white/8 transition-all duration-500 hover:border-blue-500/30 flex flex-col p-8 h-full"
+      className="group glass glass-hover rounded-3xl p-8 flex flex-col h-full transition-all duration-300"
     >
-      <div className="w-14 h-14 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-500 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-500">
+      {/* Icon container */}
+      <div
+        className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
+        style={{
+          background: 'rgba(124,58,237,0.12)',
+          border: '1px solid rgba(167,139,250,0.2)',
+          color: 'rgba(196,181,253,0.9)',
+        }}
+      >
         {icon}
       </div>
-      <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-      <p className="text-slate-400 mb-8 flex-grow leading-relaxed">
+
+      <h3 className="text-lg font-bold text-white mb-3">{title}</h3>
+      <p className="text-sm text-slate-400 leading-relaxed flex-grow mb-6">
         {description}
       </p>
-      <Link href="/layanan" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-500 group-hover:text-blue-400 mt-auto">
-        Pelajari Lebih <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+
+      <Link
+        href="/layanan"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors mt-auto"
+        style={{ color: 'rgba(167,139,250,0.8)' }}
+      >
+        Pelajari Lebih
+        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
       </Link>
     </motion.div>
   );
