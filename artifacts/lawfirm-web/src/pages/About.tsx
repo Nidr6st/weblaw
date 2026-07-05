@@ -78,10 +78,10 @@ export default function About() {
               </h2>
 
               <div
-                className="rounded-3xl p-8 mb-12"
+                className="glass-card rounded-3xl p-8 mb-12"
                 style={{
-                  background: 'rgba(124,58,237,0.08)',
-                  border: '1px solid rgba(167,139,250,0.15)',
+                  border: '1px solid rgba(167,139,250,0.22)',
+                  boxShadow: '0 4px 32px rgba(124,58,237,0.18)',
                 }}
               >
                 <p className="text-xl text-white font-semibold leading-relaxed italic">
@@ -100,7 +100,7 @@ export default function About() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.08 }}
-                    className="flex gap-4 p-5 rounded-2xl glass glass-hover transition-all duration-200"
+                    className="flex gap-4 p-5 rounded-2xl glass-card glass-hover border-shimmer transition-all duration-200"
                   >
                     <CheckCircle2 className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
                     <span className="text-sm text-slate-300 leading-relaxed">{mission}</span>
@@ -207,7 +207,7 @@ export default function About() {
                     style={{ background: 'rgba(167,139,250,0.3)', left: '-29px' }}
                   />
 
-                  <div className="glass glass-hover rounded-3xl p-6 transition-all duration-200">
+                  <div className="glass-card glass-hover border-shimmer rounded-3xl p-6 transition-all duration-200">
                     <span
                       className="inline-block text-xs font-black tracking-widest px-3 py-1 rounded-full mb-4"
                       style={{

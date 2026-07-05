@@ -140,7 +140,7 @@ export default function Team() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="glass glass-hover rounded-3xl p-8 transition-all duration-200"
+                className="glass-card glass-hover border-shimmer rounded-3xl p-8 transition-all duration-200"
               >
                 <span
                   className="text-[11px] font-black tracking-[0.3em] mb-4 block"

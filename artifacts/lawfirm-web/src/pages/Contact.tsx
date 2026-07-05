@@ -111,7 +111,7 @@ export default function Contact() {
                 {contactItems.map((item, i) => (
                   <div
                     key={i}
-                    className="flex gap-4 p-5 rounded-2xl glass glass-hover transition-all duration-200"
+                    className="flex gap-4 p-5 rounded-2xl glass-card glass-hover border-shimmer transition-all duration-200"
                   >
                     <div
                       className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
@@ -159,10 +159,10 @@ export default function Contact() {
               transition={{ duration: 0.6, delay: 0.15 }}
             >
               <div
-                className="rounded-3xl p-8 md:p-10 relative overflow-hidden"
+                className="glass-card border-shimmer rounded-3xl p-8 md:p-10 relative overflow-hidden"
                 style={{
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(167,139,250,0.16)',
+                  boxShadow: '0 8px 48px rgba(0,0,0,0.4)',
                 }}
               >
                 {/* Corner glow */}

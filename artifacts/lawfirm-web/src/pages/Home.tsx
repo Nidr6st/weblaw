@@ -144,14 +144,14 @@ export default function Home() {
             >
               {/* Main card */}
               <div
-                className="glass rounded-3xl p-8 relative"
-                style={{ border: '1px solid rgba(167,139,250,0.15)' }}
+                className="glass-card border-shimmer rounded-3xl p-8 relative"
+                style={{ boxShadow: '0 8px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(167,139,250,0.12)' }}
               >
                 <div
                   className="absolute -inset-px rounded-3xl pointer-events-none"
-                  style={{ background: 'linear-gradient(135deg, rgba(167,139,250,0.08) 0%, transparent 60%)' }}
+                  style={{ background: 'linear-gradient(135deg, rgba(167,139,250,0.10) 0%, transparent 55%)' }}
                 />
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-2 gap-4">
                   {stats.map((stat, i) => (
                     <motion.div
                       key={i}
@@ -160,14 +160,15 @@ export default function Home() {
                       transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
                       className="rounded-2xl p-5 text-center"
                       style={{
-                        background: 'rgba(124,58,237,0.08)',
-                        border: '1px solid rgba(167,139,250,0.12)',
+                        background: 'rgba(124,58,237,0.14)',
+                        border: '1px solid rgba(167,139,250,0.18)',
+                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)',
                       }}
                     >
                       <div
                         className="text-4xl font-black mb-1"
                         style={{
-                          background: 'linear-gradient(135deg, #c4b5fd, #a78bfa)',
+                          background: 'linear-gradient(135deg, #e9d5ff, #c4b5fd, #a78bfa)',
                           WebkitBackgroundClip: 'text',
                           WebkitTextFillColor: 'transparent',
                           backgroundClip: 'text',
@@ -175,29 +176,29 @@ export default function Home() {
                       >
                         {stat.value}
                       </div>
-                      <div className="text-xs text-slate-400 font-medium leading-snug">{stat.label}</div>
+                      <div className="text-xs text-slate-300 font-medium leading-snug">{stat.label}</div>
                     </motion.div>
                   ))}
                 </div>
 
                 <div
-                  className="mt-6 rounded-2xl p-5 flex items-center gap-4"
+                  className="mt-4 rounded-2xl p-5 flex items-center gap-4"
                   style={{
-                    background: 'rgba(124,58,237,0.06)',
-                    border: '1px solid rgba(167,139,250,0.1)',
+                    background: 'rgba(124,58,237,0.10)',
+                    border: '1px solid rgba(167,139,250,0.16)',
                   }}
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'rgba(124,58,237,0.2)' }}
+                    style={{ background: 'rgba(124,58,237,0.28)', boxShadow: '0 0 16px rgba(124,58,237,0.35)' }}
                   >
-                    <Scale className="w-5 h-5 text-violet-300" />
+                    <Scale className="w-5 h-5 text-violet-200" />
                   </div>
                   <div>
                     <p className="text-sm font-bold text-white">Konsultasi Tersedia</p>
-                    <p className="text-xs text-slate-500">Senin – Jumat, 08.00–17.00 WIB</p>
+                    <p className="text-xs text-slate-400">Senin – Jumat, 08.00–17.00 WIB</p>
                   </div>
-                  <div className="ml-auto w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <div className="ml-auto w-2 h-2 rounded-full bg-emerald-400 animate-pulse" style={{ boxShadow: '0 0 8px rgba(52,211,153,0.8)' }} />
                 </div>
               </div>
 
@@ -206,8 +207,8 @@ export default function Home() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
-                className="absolute -top-6 -right-4 glass rounded-2xl px-4 py-2.5 flex items-center gap-2.5"
-                style={{ border: '1px solid rgba(167,139,250,0.2)' }}
+                className="absolute -top-6 -right-4 glass-card rounded-2xl px-4 py-2.5 flex items-center gap-2.5"
+                style={{ border: '1px solid rgba(167,139,250,0.25)', boxShadow: '0 4px 24px rgba(0,0,0,0.3)' }}
               >
                 <div className="w-8 h-8 rounded-full bg-violet-500/20 flex items-center justify-center">
                   <Shield className="w-4 h-4 text-violet-300" />
@@ -275,7 +276,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.12 }}
-                className="glass glass-hover rounded-3xl p-8 flex flex-col gap-6 transition-all duration-300"
+                className="glass-card glass-hover border-shimmer rounded-3xl p-8 flex flex-col gap-6 transition-all duration-300"
               >
                 <span
                   className="text-[11px] font-black tracking-[0.3em]"
