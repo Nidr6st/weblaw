@@ -12,6 +12,8 @@ import nauraPhoto from '../assets/Naura_Khalisya_Bilqis_1783276994743.jpg';
 import nurPhoto from '../assets/Nur_Khumairah_1783276994766.jpg';
 import nurulImanPhoto from '../assets/Nurul_Iman_Nisrina_Ambar_1783276994793.jpg';
 import nurulInayahPhoto from '../assets/Nurul_Inayah_Abdul_1783276994818.jpg';
+import kaylaPhoto from '../assets/Kayla_Sabrina_Fakhira.jpg';
+import naylaPhoto from '../assets/Nayla_Alifatuzzahra.jpg';
 
 export default function Team() {
   const team = [
@@ -22,6 +24,8 @@ export default function Team() {
     { name: "Ashila Nurul Zakia S.H.", title: "Senior Associate", practiceArea: "Hukum Perdata", photo: ashilaPhoto },
     { name: "Erika Cahya Ningrum S.H.", title: "Associate", practiceArea: "Hukum Keluarga", photo: erikaPhoto },
     { name: "Naura Khalisya Bilqis S.H.", title: "Junior Associate", practiceArea: "Hukum Pidana", photo: nauraPhoto },
+   { name: "Kayla Sabrina Fakhira S.H.", title: "Associate", practiceArea: "Hukum Keluarga", photo: kaylaPhoto },
+   { name: "Nayla Alifatuzzahra S.H.", title: "Associate", practiceArea: "Hukum Keluarga", photo: naylaPhoto },
   ];
 
   const roles = ['Managing Partner', 'Senior Partner', 'Partner', 'Associate Partner', 'Senior Associate', 'Associate', 'Junior Associate'];
