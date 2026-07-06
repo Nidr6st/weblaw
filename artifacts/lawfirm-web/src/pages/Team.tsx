@@ -15,7 +15,7 @@ import nurulInayahPhoto from '../assets/Nurul_Inayah_Abdul_1783276994818.jpg';
 
 export default function Team() {
   const team = [
-    { name: "Asep Zaenal Mutaqin S.H.", title: "Ketua Brigez", practiceArea: "Hukum Korporasi", photo: asepPhoto },
+    { name: "Asep Zaenal Mutaqin S.H.", title: "Managing Partner", practiceArea: "Hukum Korporasi", photo: asepPhoto },
     { name: "Nurul Iman Nisrina Ambar S.H.", title: "Senior Partner", practiceArea: "Hukum Korporasi", photo: nurulImanPhoto },
     { name: "Nur Khumairah S.H.", title: "Partner", practiceArea: "Ketenagakerjaan", photo: nurPhoto },
     { name: "Nurul Inayah Abdul S.H.", title: "Associate Partner", practiceArea: "Hukum Properti", photo: nurulInayahPhoto },
